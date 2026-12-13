@@ -74,6 +74,9 @@
             box-shadow: 0 4px 0 0 #14532d;
             transform: translateY(-2px);
         }
+        .tab-active i {
+            color: #ffffff !important;
+        }
         .tab-inactive {
             background-color: #ffffff;
             color: #4b5563; 
@@ -86,7 +89,11 @@
         }
         
         .loader {
-            height: 32px; 
+            width: 32px;
+            height: 32px;
+            border: 4px solid #dcfce7;
+            border-top-color: #15803d;
+            border-radius: 50%;
             animation: 1s linear 0s infinite normal none running spin; 
         }
         @keyframes spin { 
@@ -107,12 +114,39 @@
             transform: translateY(4px);
             box-shadow: 0 0px 0 0 #064e3b;
         }
+
+        /* Mode Cetak Khusus Surat Bukti Pelunasan */
+        @media print {
+            body {
+                background: #ffffff !important;
+            }
+            body * {
+                visibility: hidden;
+            }
+            #area-cetak-bukti, #area-cetak-bukti * {
+                visibility: visible;
+            }
+            #area-cetak-bukti {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 24px 36px !important;
+                margin: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body class="font-sans text-gray-800 bg-slate-100 antialiased min-h-screen flex flex-col selection:bg-primary-200 selection:text-primary-900">
 
     <!-- Navigation Bar -->
-    <nav class="bg-white/90 backdrop-blur-lg shadow-sm sticky top-0 z-50 border-b border-gray-200">
+    <nav class="bg-white/90 backdrop-blur-lg shadow-sm sticky top-0 z-50 border-b border-gray-200 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-14 sm:h-16 items-center">
                 <!-- Logo -->
@@ -134,17 +168,17 @@
         </div>
     </nav>
 
-    <!-- -->
-    <!-- SECTION 1: LOGIN (Ditampilkan awal) -->
-    <div id="loginSection" class="flex-grow flex items-center justify-center py-10 px-4 sm:px-6 relative overflow-hidden fade-in">
-        <!-- Background Pattern (Absolute & Pointer-Events-None to fix click blocking) -->
+    <!-- ========================================================== -->
+    <!-- SECTION 1: LOGIN (Ditampilkan awal)                        -->
+    <!-- ========================================================== -->
+    <div id="loginSection" class="flex-grow flex items-center justify-center py-10 px-4 sm:px-6 relative overflow-hidden fade-in no-print">
+        <!-- Background Pattern -->
         <div class="absolute inset-0 z-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] pointer-events-none"></div>
 
         <!-- Login Card -->
         <div class="w-full max-w-sm bg-white rounded-[2rem] shadow-2xl overflow-hidden relative z-20 transform transition-all border border-gray-100">
             <!-- Header Card (Hijau Solid) -->
             <div class="bg-primary-700 pt-10 pb-8 px-6 text-center relative overflow-hidden">
-                <!-- Ornamen Blur (Pointer-events-none) -->
                 <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-white opacity-10 blur-xl pointer-events-none"></div>
                 <div class="absolute bottom-0 left-0 -ml-8 -mb-8 w-24 h-24 rounded-full bg-white opacity-10 blur-xl pointer-events-none"></div>
                 
@@ -164,25 +198,23 @@
                             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors">
                                 <i class="fas fa-id-card text-gray-400 text-lg group-focus-within:text-primary-600 transition"></i>
                             </div>
-                            <input type="tel" id="nis" required="" placeholder="Contoh: 25210166" class="w-full pl-12 pr-4 py-3.5 bg-blue-50/50 border-2 border-gray-200 rounded-xl focus:ring-0 focus:border-primary-500 focus:bg-white outline-none transition text-base font-bold text-gray-900 shadow-inner" onkeypress="if(event.key === 'Enter') document.getElementById('password').focus()">
+                            <input type="tel" id="nis" required placeholder="Contoh: 25210166" class="w-full pl-12 pr-4 py-3.5 bg-blue-50/50 border-2 border-gray-200 rounded-xl focus:ring-0 focus:border-primary-500 focus:bg-white outline-none transition text-base font-bold text-gray-900 shadow-inner" onkeypress="if(event.key === 'Enter') document.getElementById('password').focus()">
                         </div>
                     </div>
                     
-                    <!-- Kolom Password Baru Ditambahkan -->
                     <div>
                         <label for="password" class="block text-xs sm:text-sm font-bold text-gray-700 mb-2">Kata Sandi (Password)</label>
                         <div class="relative group z-30">
                             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors">
                                 <i class="fas fa-lock text-gray-400 text-lg group-focus-within:text-primary-600 transition"></i>
                             </div>
-                            <input type="password" id="password" required="" placeholder="Gunakan NIS jika belum diatur" class="w-full pl-12 pr-12 py-3.5 bg-blue-50/50 border-2 border-gray-200 rounded-xl focus:ring-0 focus:border-primary-500 focus:bg-white outline-none transition text-base font-bold text-gray-900 shadow-inner" onkeypress="if(event.key === 'Enter') handleLogin()">
+                            <input type="password" id="password" required placeholder="Gunakan NIS jika belum diatur" class="w-full pl-12 pr-12 py-3.5 bg-blue-50/50 border-2 border-gray-200 rounded-xl focus:ring-0 focus:border-primary-500 focus:bg-white outline-none transition text-base font-bold text-gray-900 shadow-inner" onkeypress="if(event.key === 'Enter') handleLogin()">
                             <div class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer" onclick="togglePassword()">
                                 <i class="fas fa-eye text-gray-400 hover:text-primary-600 transition" id="togglePasswordIcon"></i>
                             </div>
                         </div>
                     </div>
                     
-                    <!-- Fix: Button dengan z-index tinggi, kursor aktif, dan tanpa class overlay yang menghalangi -->
                     <button type="button" onclick="handleLogin()" id="btnLogin" class="btn-brutal relative z-40 w-full bg-primary-700 text-white font-bold py-3.5 px-4 rounded-xl transition-all border-2 border-[#064e3b] shadow-[0_4px_0_0_#064e3b] flex items-center justify-center text-sm sm:text-base cursor-pointer">
                         <span>Buka Rapor Interaktif</span> <i class="fas fa-arrow-right ml-2 text-sm"></i>
                     </button>
@@ -206,8 +238,8 @@
         </div>
     </div>
 
-    <!-- Modal Atur Password (Disembunyikan di awal) -->
-    <div id="passwordModal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-gray-900/60 backdrop-blur-sm fade-in px-4">
+    <!-- Modal Atur Password -->
+    <div id="passwordModal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-gray-900/60 backdrop-blur-sm fade-in px-4 no-print">
         <div class="bg-white p-6 sm:p-8 rounded-[2rem] shadow-2xl w-full max-w-sm border-2 border-secondary-500 relative transform transition-all">
             <div class="text-center mb-6">
                 <div class="w-14 h-14 bg-secondary-100 text-secondary-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow-inner border border-secondary-200"><i class="fas fa-user-shield"></i></div>
@@ -228,14 +260,14 @@
         </div>
     </div>
 
-    <!-- -->
-    <!-- SECTION 2: DASHBOARD SISWA (Disembunyikan di awal) -->
+    <!-- ========================================================== -->
+    <!-- SECTION 2: DASHBOARD SISWA (Disembunyikan di awal)         -->
+    <!-- ========================================================== -->
     <main id="dashboardSection" class="hidden flex-grow flex-col w-full fade-in pb-8">
         
         <!-- Header Banner Melengkung -->
-        <div class="bg-primary-700 text-white pt-8 pb-16 relative rounded-b-[2.5rem] sm:rounded-b-[3.5rem] shadow-lg overflow-hidden mb-6 z-10">
+        <div class="bg-primary-700 text-white pt-8 pb-16 relative rounded-b-[2.5rem] sm:rounded-b-[3.5rem] shadow-lg overflow-hidden mb-6 z-10 no-print">
             <div class="absolute inset-0 z-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] pointer-events-none"></div>
-            <!-- Ornamen -->
             <div class="absolute -bottom-20 -left-10 w-48 h-48 bg-primary-500 opacity-30 rounded-full blur-2xl pointer-events-none"></div>
             <div class="absolute top-10 right-0 w-32 h-32 bg-secondary-400 opacity-20 rounded-full blur-2xl pointer-events-none"></div>
 
@@ -256,8 +288,7 @@
 
         <div class="max-w-7xl mx-auto px-4 w-full -mt-10 relative z-20">
             <!-- Tab Navigation (Modern Mobile Pill Scroll) -->
-            <div class="flex overflow-x-auto hide-scrollbar gap-3 pb-4 mb-4 snap-x w-full">
-                <!-- Tambahan padding kanan/kiri agar scroll di HP terasa lega -->
+            <div class="flex overflow-x-auto hide-scrollbar gap-3 pb-4 mb-4 snap-x w-full no-print">
                 <div class="w-1 shrink-0 snap-start"></div> 
                 <button onclick="switchTab('tab-nilai')" id="btn-tab-nilai" class="btn-brutal snap-center shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all focus:outline-none tab-active flex items-center justify-center">
                     <i class="fas fa-chart-line mr-2 text-sm sm:text-base"></i>Akademik
@@ -274,12 +305,17 @@
                 <button onclick="switchTab('tab-absensi')" id="btn-tab-absensi" class="btn-brutal snap-center shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all focus:outline-none tab-inactive flex items-center justify-center">
                     <i class="fas fa-calendar-check mr-2 text-sm sm:text-base text-blue-600"></i>Presensi
                 </button>
+                <!-- TAB BARU: BUKTI LUNAS PDF -->
+                <button onclick="switchTab('tab-bukti')" id="btn-tab-bukti" class="btn-brutal snap-center shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all focus:outline-none tab-inactive flex items-center justify-center">
+                    <i class="fas fa-file-pdf mr-2 text-sm sm:text-base text-amber-500"></i>Bukti Lunas
+                </button>
                 <div class="w-1 shrink-0 snap-end"></div>
             </div>
 
-            <!-- -->
-            <!-- TAB CONTENT: NILAI AKADEMIK -->
-            <div id="tab-nilai" class="tab-content block fade-in">
+            <!-- ================================================== -->
+            <!-- TAB CONTENT: NILAI AKADEMIK                        -->
+            <!-- ================================================== -->
+            <div id="tab-nilai" class="tab-content block fade-in no-print">
                 <!-- GRAFIK TREN NILAI -->
                 <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-gray-100 mb-6">
                     <div class="flex flex-row justify-between items-center mb-4">
@@ -339,23 +375,21 @@
                 </div>
             </div>
 
-            <!-- -->
-            <!-- TAB CONTENT: TAHFIZH -->
-            <div id="tab-tahfizh" class="tab-content hidden fade-in">
+            <!-- ================================================== -->
+            <!-- TAB CONTENT: TAHFIZH                               -->
+            <!-- ================================================== -->
+            <div id="tab-tahfizh" class="tab-content hidden fade-in no-print">
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-5 mb-6">
-                    <!-- Ziyadah Card -->
                     <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-gray-100 text-center flex flex-col items-center">
                         <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center mb-2"><i class="fas fa-book-reader"></i></div>
                         <h4 class="text-gray-400 text-[10px] font-bold uppercase tracking-wider">Hafalan (Ziyadah)</h4>
                         <p id="tahfizh-ziyadah" class="text-sm sm:text-lg font-bold text-gray-900 mt-1 font-serif leading-tight">-</p>
                     </div>
-                    <!-- Murojaah Card -->
                     <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-gray-100 text-center flex flex-col items-center">
                         <div class="w-10 h-10 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center mb-2"><i class="fas fa-history"></i></div>
                         <h4 class="text-gray-400 text-[10px] font-bold uppercase tracking-wider">Murojaah</h4>
                         <p id="tahfizh-murojaah" class="text-sm sm:text-lg font-bold text-gray-900 mt-1 font-serif leading-tight">-</p>
                     </div>
-                    <!-- Halaqoh Card -->
                     <div class="col-span-2 sm:col-span-1 bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-gray-100 text-center flex flex-col items-center">
                         <div class="w-10 h-10 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center mb-2"><i class="fas fa-chalkboard-teacher"></i></div>
                         <h4 class="text-gray-400 text-[10px] font-bold uppercase tracking-wider">Musyrifah Halaqoh</h4>
@@ -383,8 +417,10 @@
                 </div>
             </div>
 
-            <!-- TAB CONTENT: SIKAP & DISIPLIN -->
-            <div id="tab-disiplin" class="tab-content hidden fade-in">
+            <!-- ================================================== -->
+            <!-- TAB CONTENT: SIKAP & DISIPLIN                      -->
+            <!-- ================================================== -->
+            <div id="tab-disiplin" class="tab-content hidden fade-in no-print">
                 <div class="grid grid-cols-2 gap-3 sm:gap-5 mb-6">
                     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-5 flex flex-col justify-center items-center text-center">
                         <i class="fas fa-award text-3xl sm:text-4xl text-green-500 mb-2"></i>
@@ -418,10 +454,10 @@
                 </div>
             </div>
 
-            <!-- -->
-            <!-- TAB CONTENT: TABUNGAN -->
-            <div id="tab-tabungan" class="tab-content hidden fade-in">
-                <!-- Saldo Card -->
+            <!-- ================================================== -->
+            <!-- TAB CONTENT: TABUNGAN                              -->
+            <!-- ================================================== -->
+            <div id="tab-tabungan" class="tab-content hidden fade-in no-print">
                 <div class="bg-[#15803d] rounded-2xl shadow-md border border-[#064e3b] p-6 sm:p-8 mb-6 text-white relative overflow-hidden flex items-center justify-between">
                     <i class="fas fa-piggy-bank absolute -right-4 -bottom-6 text-6xl opacity-10 transform -rotate-12 scale-150 pointer-events-none"></i>
                     <div class="relative z-10">
@@ -433,7 +469,6 @@
                     </div>
                 </div>
 
-                <!-- Tabel Riwayat Tabungan -->
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                     <div class="px-4 py-3.5 border-b border-gray-100 flex justify-between items-center">
                         <h3 class="font-bold text-gray-900 text-sm"><i class="fas fa-history mr-1.5 text-emerald-600"></i>Riwayat Transaksi</h3>
@@ -454,9 +489,10 @@
                 </div>
             </div>
 
-            <!-- TAB CONTENT: ABSENSI -->
-            <div id="tab-absensi" class="tab-content hidden fade-in">
-                <!-- Filter Bar Bulan Presensi -->
+            <!-- ================================================== -->
+            <!-- TAB CONTENT: ABSENSI                               -->
+            <!-- ================================================== -->
+            <div id="tab-absensi" class="tab-content hidden fade-in no-print">
                 <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-gray-100 mb-5 relative">
                     <label for="filterBulanAbsensi" class="block font-bold text-gray-900 text-sm mb-2"><i class="fas fa-calendar-alt text-blue-600 mr-1.5"></i> Filter Bulan Kehadiran</label>
                     <div class="relative">
@@ -467,7 +503,6 @@
                     </div>
                 </div>
 
-                <!-- Statistik Presensi -->
                 <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
                     <div class="col-span-2 md:col-span-1 bg-white p-4 rounded-2xl shadow-sm border border-gray-100 border-b-4 border-b-primary-600 flex flex-col justify-center items-center text-center">
                         <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Kehadiran</span>
@@ -496,7 +531,6 @@
                     </div>
                 </div>
 
-                <!-- Log Presensi -->
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                     <div class="px-4 py-3.5 border-b border-gray-100 flex justify-between items-center">
                         <h3 class="font-bold text-gray-900 text-sm"><i class="fas fa-clipboard-check mr-1.5 text-blue-600"></i>Riwayat Harian</h3>
@@ -511,9 +545,146 @@
                                     <th class="py-3 px-4">Keterangan</th>
                                 </tr>
                             </thead>
-                            <tbody id="absensi-tbody" class="text-xs divide-y divide-gray-100">
-                            </tbody>
+                            <tbody id="absensi-tbody" class="text-xs divide-y divide-gray-100"></tbody>
                         </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================== -->
+            <!-- TAB CONTENT BARU: BUKTI PELUNASAN ADMINISTRASI     -->
+            <!-- ================================================== -->
+            <div id="tab-bukti" class="tab-content hidden fade-in">
+                
+                <!-- State 1: Memuat Status Pelunasan -->
+                <div id="bukti-loading" class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-10 text-center flex flex-col items-center justify-center no-print">
+                    <div class="loader mb-3"></div>
+                    <p class="text-xs sm:text-sm font-bold text-primary-800">Memeriksa Status Pelunasan Administrasi...</p>
+                    <p class="text-[11px] text-gray-500 mt-1">Menghubungkan ke database administrasi YQBS 1 Pati Putri</p>
+                </div>
+
+                <!-- State 2: Belum Lunas / Data Tidak Ditemukan -->
+                <div id="bukti-not-found" class="hidden bg-white rounded-2xl shadow-sm border border-amber-200 p-6 sm:p-8 text-center no-print">
+                    <div class="w-16 h-16 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl border border-amber-100">
+                        <i class="fas fa-file-circle-exclamation"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-base sm:text-lg font-serif">Bukti Pelunasan Belum Tersedia</h3>
+                    <p id="bukti-not-found-msg" class="text-xs sm:text-sm text-gray-600 mt-2 max-w-md mx-auto leading-relaxed">
+                        Data pelunasan administrasi untuk NIS putri Anda belum tercatat di sistem atau masih dalam proses verifikasi bagian keuangan.
+                    </p>
+                    <div class="mt-5 flex justify-center">
+                        <button type="button" onclick="loadBuktiLunasData(true)" class="btn-brutal bg-primary-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm border-2 border-[#064e3b] shadow-[0_4px_0_0_#064e3b] flex items-center cursor-pointer">
+                            <i class="fas fa-sync-alt mr-2"></i> Cek Ulang Status
+                        </button>
+                    </div>
+                </div>
+
+                <!-- State 3: Lunas (Panel Aksi + Pratinjau Surat) -->
+                <div id="bukti-ready" class="hidden space-y-5">
+                    
+                    <!-- Banner Status & Tombol Unduh PDF -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-primary-200 p-5 sm:p-6 no-print">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0 border border-emerald-200">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                                        Administrasi Lunas
+                                    </span>
+                                    <h3 class="font-bold text-gray-900 text-sm sm:text-base">Bukti Pelunasan Siap Diunduh</h3>
+                                    <p class="text-xs text-gray-500 mt-0.5">No. Surat: <span id="badge-no-surat" class="font-bold text-gray-800">-</span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+                                <button type="button" id="btn-unduh-pdf-doc" onclick="unduhPdfBuktiLunas()" class="btn-brutal bg-secondary-500 hover:bg-amber-600 text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm border-2 border-amber-700 shadow-[0_4px_0_0_#b45309] flex items-center justify-center cursor-pointer transition-all">
+                                    <i class="fas fa-file-pdf mr-2 text-base"></i> Unduh PDF Resmi
+                                </button>
+                                <button type="button" onclick="window.print()" class="btn-brutal bg-primary-700 hover:bg-primary-800 text-white font-bold px-5 py-3 rounded-xl text-xs sm:text-sm border-2 border-[#064e3b] shadow-[0_4px_0_0_#064e3b] flex items-center justify-center cursor-pointer transition-all">
+                                    <i class="fas fa-print mr-2 text-base"></i> Cetak Langsung
+                                </button>
+                            </div>
+                        </div>
+                        <p id="bukti-pdf-status" class="text-xs mt-3 font-medium text-gray-500 hidden"></p>
+                    </div>
+
+                    <!-- Pratinjau Lembar Surat Bukti Pelunasan -->
+                    <div class="bg-gray-200/70 p-3 sm:p-6 rounded-2xl border border-gray-200">
+                        <div class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-3 flex items-center justify-between no-print">
+                            <span><i class="fas fa-eye mr-1.5"></i> Pratinjau Dokumen</span>
+                            <button type="button" onclick="loadBuktiLunasData(true)" class="text-primary-700 hover:text-primary-900 font-bold flex items-center">
+                                <i class="fas fa-sync-alt mr-1"></i> Segarkan
+                            </button>
+                        </div>
+
+                        <div id="area-cetak-bukti" class="bg-white p-6 sm:p-12 rounded-xl shadow-md border border-gray-200 text-gray-900 font-sans text-xs sm:text-sm leading-relaxed max-w-3xl mx-auto">
+                            <!-- Kop Surat -->
+                            <div class="flex items-center border-b-2 border-gray-900 pb-4 mb-6">
+                                <img src="https://www.smpqtyq1lilbanat.sch.id/logo.png" alt="Logo YQBS" class="w-14 h-14 sm:w-16 sm:h-16 object-contain mr-4 shrink-0" onerror="this.style.display='none'">
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-xs sm:text-base tracking-wide uppercase text-gray-900">YANBU'UL QUR'AN BOARDING SCHOOL 1 PATI PUTRI</h4>
+                                    <p class="font-bold text-[11px] sm:text-sm text-gray-900">TAHUN AJARAN 2026/2027</p>
+                                    <p class="text-[10px] sm:text-xs italic text-gray-700 mt-0.5">Sekretariat: Komplek YQBS 1 Pati, Jalan Raya Pati Tayu Km. 05 Margorejo, Wedarijaksa, Pati</p>
+                                </div>
+                            </div>
+
+                            <!-- Judul Surat -->
+                            <div class="text-center mb-6">
+                                <h5 class="font-bold text-xs sm:text-base uppercase">BUKTI PELUNASAN ADMINISTRASI</h5>
+                                <p class="font-bold text-[11px] sm:text-sm uppercase">SEMESTER GANJIL</p>
+                                <p class="font-bold text-[11px] sm:text-sm uppercase">TAHUN AJARAN 2026/2027</p>
+                                <p class="font-bold text-xs sm:text-sm mt-3">No : <span id="bukti-out-no-surat">-</span></p>
+                            </div>
+
+                            <!-- Isi Identitas -->
+                            <p class="mb-3">Telah diterima pelunasan administrasi dari:</p>
+                            <table class="w-full mb-5 text-xs sm:text-sm">
+                                <tr>
+                                    <td class="w-28 sm:w-36 py-1 pl-3 sm:pl-5">Nama</td>
+                                    <td class="w-4 py-1">:</td>
+                                    <td class="py-1 font-semibold" id="bukti-out-nama">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1 pl-3 sm:pl-5">NISN/NIS</td>
+                                    <td class="py-1">:</td>
+                                    <td class="py-1" id="bukti-out-nis">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1 pl-3 sm:pl-5">Kelas</td>
+                                    <td class="py-1">:</td>
+                                    <td class="py-1" id="bukti-out-kelas">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-1 pl-3 sm:pl-5">Halaqoh</td>
+                                    <td class="py-1">:</td>
+                                    <td class="py-1" id="bukti-out-halaqoh">-</td>
+                                </tr>
+                            </table>
+
+                            <!-- Keterangan -->
+                            <p class="mb-4 text-justify">
+                                <strong>KETERANGAN:</strong> Bukti ini menyatakan bahwa wali santri yang bersangkutan telah menyelesaikan kewajiban administrasi dan dapat digunakan sebagai bukti untuk pengambilan rapor.
+                            </p>
+                            <p class="mb-8">Demikian bukti pelunasan ini dibuat untuk dipergunakan sebagaimana mestinya.</p>
+
+                            <!-- Tanda Tangan -->
+                            <div class="flex justify-end mb-8">
+                                <div class="w-60 sm:w-64 text-left">
+                                    <p>Pati, <span id="bukti-out-tanggal"></span></p>
+                                    <p>Direktur Utama YQBS 1 Pati Putri,</p>
+                                    <div class="h-16 sm:h-20"></div>
+                                    <p class="font-bold">Ustadzah Hj. Azhar Anindhita Al-Hafidzah</p>
+                                </div>
+                            </div>
+
+                            <!-- Catatan Kaki -->
+                            <div class="text-[10px] sm:text-xs italic text-gray-600 border-t border-gray-200 pt-3">
+                                <p>Catatan:</p>
+                                <p>Simpan bukti pelunasan administrasi ini sebagai syarat penerimaan rapor Semester Ganjil Tahun Ajaran 2026/2027.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -521,13 +692,17 @@
         </div>
     </main>
 
-    <!-- -->
-    <!-- Logika Interaktif & Database Client -->
+    <!-- ========================================================== -->
+    <!-- LOGIKA INTERAKTIF & DATABASE CLIENT                        -->
+    <!-- ========================================================== -->
     <script>
-        // KONFIGURASI SUPABASE & APPS SCRIPT
+        // KONFIGURASI SUPABASE & GOOGLE APPS SCRIPT
         const SUPABASE_URL = 'https://vpdlfjbkfcuukyykrhua.supabase.co'; 
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZwZGxmamJrZmN1dWt5eWtyaHVhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIxNzkxNjUsImV4cCI6MjA5Nzc1NTE2NX0.QSHbi71ajuU_AggJJ5xVDeb6jffDRyyuF4C7aYeHW3Y';
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx0jQYSSfrN2dD8Wb4kaul0eItZ5tEG5jHO-6yN_UXnSHDxyif0adevn_fhudLBJmYB4w/exec';
+        
+        // URL Google Apps Script Khusus Bukti Pelunasan Administrasi (Code.gs)
+        const BUKTI_LUNAS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7zsS_88PrU_ZatRUj0e6vsoBWxQFa9j5Rmrm3ZRNnhd-d-V7CM3aX0Ta9qtewQO-O/exec';
 
         let supabaseClient = null;
         if (window.supabase) {
@@ -543,6 +718,8 @@
         let dataTabunganSiswa = null; 
         let riwayatTabungan = [];
         let absensiRecords = [];
+        let dataBuktiLunas = null;
+        let isBuktiLunasLoaded = false;
         let trendChartInstance = null; 
 
         const loginSection = document.getElementById('loginSection');
@@ -572,14 +749,12 @@
                 profilSantri = dataSantri[0];
 
                 // Validasi Password
-                const dbPassword = profilSantri.Password || profilSantri.password; // Menghandle case-sensitivity kolom
+                const dbPassword = profilSantri.Password || profilSantri.password;
                 if (dbPassword) {
-                    // Jika password sudah ada di DB
                     if (passwordInput !== dbPassword) {
                         throw new Error("Kata Sandi (Password) salah. Silakan coba lagi.");
                     }
                 } else {
-                    // Jika belum ada password, cek apakah input = NIS
                     if (passwordInput !== nis) {
                         throw new Error("Kata Sandi salah. (Gunakan NIS sebagai password jika belum pernah diatur)");
                     }
@@ -644,7 +819,7 @@
         async function handleLogin(e) {
             if(e) e.preventDefault(); 
             const nisInput = document.getElementById('nis').value.trim();
-            const passwordInput = document.getElementById('password').value; // Mengambil value password
+            const passwordInput = document.getElementById('password').value;
             if(!nisInput || !passwordInput) return;
 
             const loginError = document.getElementById('loginError');
@@ -668,7 +843,8 @@
                 const rawMatchedData = await fetchStudentData(nisInput, passwordInput);
                 try {
                     const [siswaRes, riwayatRes] = await Promise.all([
-                        fetch(SCRIPT_URL + '?action=getDataSiswa').then(res => res.json()), fetch(SCRIPT_URL + '?action=getRiwayat').then(res => res.json())
+                        fetch(SCRIPT_URL + '?action=getDataSiswa').then(res => res.json()),
+                        fetch(SCRIPT_URL + '?action=getRiwayat').then(res => res.json())
                     ]);
                     if (siswaRes.status === 'success') { dataTabunganSiswa = siswaRes.data.find(s => s.nis === nisInput); }
                     if (riwayatRes.status === 'success') { riwayatTabungan = riwayatRes.data.filter(r => r.nis === nisInput).sort((a, b) => b.timestamp.localeCompare(a.timestamp)); }
@@ -684,7 +860,10 @@
                         });
                         studentRecords = rawMatchedData;
                         try {
-                            const [resAllLama, resAllBaru] = await Promise.all([ supabaseClient.from('ledger_nilai').select('*').limit(3000), supabaseClient.from('daftar_nilai').select('*').limit(3000) ]);
+                            const [resAllLama, resAllBaru] = await Promise.all([
+                                supabaseClient.from('ledger_nilai').select('*').limit(3000),
+                                supabaseClient.from('daftar_nilai').select('*').limit(3000)
+                            ]);
                             const groupedBaruAll = {};
                             (resAllBaru.data || []).forEach(row => {
                                 const sKey = `${(row.tahun||'').trim()}|${(row.bulan||'').trim()}|${(row.nama_ujian||'').trim()}|${(row.nis||'').trim()}`.toUpperCase();
@@ -700,8 +879,10 @@
         }
 
         function masukKeDashboard() {
-            loginSection.classList.add('hidden'); dashboardSection.classList.remove('hidden'); dashboardSection.classList.add('flex');
-            navActions.innerHTML = `<button onclick="logout()" class="text-xs font-bold text-red-600 flex items-center bg-red-50 border border-red-100 px-3 py-1.5 rounded-lg"><i class="fas fa-power-off mr-1.5"></i>Keluar</button>`;
+            loginSection.classList.add('hidden');
+            dashboardSection.classList.remove('hidden');
+            dashboardSection.classList.add('flex');
+            navActions.innerHTML = `<button onclick="logout()" class="text-xs font-bold text-red-600 flex items-center bg-red-50 border border-red-100 px-3 py-1.5 rounded-lg cursor-pointer"><i class="fas fa-power-off mr-1.5"></i>Keluar</button>`;
             
             const latestRecord = studentRecords.length > 0 ? studentRecords[studentRecords.length - 1] : null;
             const tahunAjaranTampil = latestRecord ? (latestRecord.tahun || latestRecord.Tahun || getTahunAjaranBerjalan()) : getTahunAjaranBerjalan();
@@ -711,32 +892,177 @@
             document.getElementById('dashNis').innerText = profilSantri.nis || '-';
             document.getElementById('dashKelas').innerText = profilSantri.kelas || '-';
 
-            populateExamSelector(); renderSelectedExamGrades(); renderTrendChart(); 
-            renderTahfizhData(); renderDisiplinData(); renderTabunganData(); initAbsensiModule(); 
+            populateExamSelector();
+            renderSelectedExamGrades();
+            renderTrendChart(); 
+            renderTahfizhData();
+            renderDisiplinData();
+            renderTabunganData();
+            initAbsensiModule();
+
+            // Reset & mulai cek status bukti lunas di latar belakang
+            dataBuktiLunas = null;
+            isBuktiLunasLoaded = false;
+            loadBuktiLunasData(true);
+
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            // Cek jika password masih default (NIS) atau kosong, tampilkan notifikasi ubah password
+            // Cek jika password masih default (NIS) atau kosong
             const dbPassword = profilSantri.Password || profilSantri.password;
             if (!dbPassword || dbPassword === profilSantri.nis) {
                 setTimeout(() => {
                     document.getElementById('passwordModal').classList.remove('hidden');
                     document.getElementById('passwordModal').classList.add('flex');
-                }, 1000); // Munculkan setelah 1 detik dashboard terbuka
+                }, 1000);
             }
         }
 
         function logout() {
-            profilSantri = null; studentRecords = []; tahfizhRecords = []; disiplinRecords = []; allGrades = []; dataTabunganSiswa = null; riwayatTabungan = []; absensiRecords = [];
+            profilSantri = null;
+            studentRecords = [];
+            tahfizhRecords = [];
+            disiplinRecords = [];
+            allGrades = [];
+            dataTabunganSiswa = null;
+            riwayatTabungan = [];
+            absensiRecords = [];
+            dataBuktiLunas = null;
+            isBuktiLunasLoaded = false;
+
             document.getElementById('nis').value = '';
             document.getElementById('password').value = '';
             if(trendChartInstance) trendChartInstance.destroy();
-            dashboardSection.classList.add('hidden'); dashboardSection.classList.remove('flex'); loginSection.classList.remove('hidden');
-            document.getElementById('loginLoading').classList.add('hidden'); document.getElementById('loginLoading').classList.remove('flex');
-            document.getElementById('btnLogin').classList.remove('hidden'); document.getElementById('loginError').classList.add('hidden');
+
+            dashboardSection.classList.add('hidden');
+            dashboardSection.classList.remove('flex');
+            loginSection.classList.remove('hidden');
+            document.getElementById('loginLoading').classList.add('hidden');
+            document.getElementById('loginLoading').classList.remove('flex');
+            document.getElementById('btnLogin').classList.remove('hidden');
+            document.getElementById('loginError').classList.add('hidden');
             navActions.innerHTML = `<span class="text-[10px] sm:text-xs font-bold text-primary-700 bg-primary-50 px-2.5 py-1.5 rounded-lg border border-primary-200 flex items-center"><i class="fas fa-lock mr-1.5"></i> <span class="hidden sm:inline">Aman &amp; </span>Terenkripsi</span>`;
             switchTab('tab-nilai');
         }
 
+        // ==========================================================
+        // MODUL TAB BARU: BUKTI PELUNASAN ADMINISTRASI (GOOGLE SCRIPT)
+        // ==========================================================
+        async function loadBuktiLunasData(forceReload = false) {
+            if (!profilSantri || !profilSantri.nis) return;
+            if (isBuktiLunasLoaded && !forceReload) return;
+
+            const loadingEl = document.getElementById('bukti-loading');
+            const notFoundEl = document.getElementById('bukti-not-found');
+            const notFoundMsgEl = document.getElementById('bukti-not-found-msg');
+            const readyEl = document.getElementById('bukti-ready');
+            const pdfStatusEl = document.getElementById('bukti-pdf-status');
+
+            loadingEl.classList.remove('hidden');
+            loadingEl.classList.add('flex');
+            notFoundEl.classList.add('hidden');
+            readyEl.classList.add('hidden');
+            pdfStatusEl.classList.add('hidden');
+
+            try {
+                const url = `${BUKTI_LUNAS_SCRIPT_URL}?action=search&nis=${encodeURIComponent(profilSantri.nis)}`;
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Gagal terhubung ke server bukti lunas.');
+
+                const result = await response.json();
+
+                if (result.status === 'success' && result.data) {
+                    dataBuktiLunas = result.data;
+                    isBuktiLunasLoaded = true;
+
+                    // Isi data ke pratinjau surat
+                    document.getElementById('badge-no-surat').innerText = dataBuktiLunas.no_surat || '-';
+                    document.getElementById('bukti-out-no-surat').innerText = dataBuktiLunas.no_surat || '-';
+                    document.getElementById('bukti-out-nama').innerText = dataBuktiLunas.nama || profilSantri.nama || '-';
+                    document.getElementById('bukti-out-nis').innerText = dataBuktiLunas.nis || profilSantri.nis || '-';
+                    document.getElementById('bukti-out-kelas').innerText = dataBuktiLunas.kelas || profilSantri.kelas || '-';
+                    document.getElementById('bukti-out-halaqoh').innerText = dataBuktiLunas.halaqoh || profilSantri.halaqoh || '-';
+
+                    const opsiTanggal = { day: 'numeric', month: 'long', year: 'numeric' };
+                    document.getElementById('bukti-out-tanggal').innerText = new Date().toLocaleDateString('id-ID', opsiTanggal);
+
+                    loadingEl.classList.add('hidden');
+                    loadingEl.classList.remove('flex');
+                    readyEl.classList.remove('hidden');
+                } else {
+                    dataBuktiLunas = null;
+                    isBuktiLunasLoaded = true;
+                    notFoundMsgEl.innerText = result.message || 'Data pelunasan administrasi untuk NIS putri Anda belum tercatat di sistem atau masih dalam proses verifikasi bagian keuangan.';
+
+                    loadingEl.classList.add('hidden');
+                    loadingEl.classList.remove('flex');
+                    notFoundEl.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error memuat bukti lunas:', error);
+                notFoundMsgEl.innerText = 'Gagal memeriksa data pelunasan. Silakan periksa koneksi internet Anda lalu klik "Cek Ulang Status".';
+                loadingEl.classList.add('hidden');
+                loadingEl.classList.remove('flex');
+                notFoundEl.classList.remove('hidden');
+            }
+        }
+
+        async function unduhPdfBuktiLunas() {
+            if (!profilSantri || !profilSantri.nis) return;
+
+            const btn = document.getElementById('btn-unduh-pdf-doc');
+            const statusEl = document.getElementById('bukti-pdf-status');
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Menyiapkan PDF...';
+            statusEl.classList.remove('hidden', 'text-red-600', 'text-emerald-700');
+            statusEl.classList.add('text-primary-700');
+            statusEl.innerHTML = '<i class="fas fa-clock mr-1"></i> Sedang membuat dokumen PDF dari template resmi, mohon tunggu beberapa detik...';
+
+            try {
+                const url = `${BUKTI_LUNAS_SCRIPT_URL}?action=pdf&nis=${encodeURIComponent(profilSantri.nis)}`;
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Gagal menghubungi server pembuat PDF.');
+
+                const result = await response.json();
+
+                if (result.status === 'success' && result.pdfBase64) {
+                    // Konversi Base64 ke file Blob PDF dan picu unduhan otomatis
+                    const byteCharacters = atob(result.pdfBase64);
+                    const byteNumbers = new Array(byteCharacters.length);
+                    for (let i = 0; i < byteCharacters.length; i++) {
+                        byteNumbers[i] = byteCharacters.charCodeAt(i);
+                    }
+                    const byteArray = new Uint8Array(byteNumbers);
+                    const blob = new Blob([byteArray], { type: 'application/pdf' });
+
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = result.filename || `Bukti_Lunas_${profilSantri.nis}.pdf`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(link.href);
+
+                    statusEl.classList.remove('text-primary-700');
+                    statusEl.classList.add('text-emerald-700');
+                    statusEl.innerHTML = '<i class="fas fa-check-circle mr-1"></i> Dokumen PDF Bukti Pelunasan berhasil diunduh!';
+                } else {
+                    throw new Error(result.message || 'Gagal membuat PDF dari template Google Docs.');
+                }
+            } catch (error) {
+                console.error('Error unduh PDF:', error);
+                statusEl.classList.remove('text-primary-700');
+                statusEl.classList.add('text-red-600');
+                statusEl.innerHTML = `<i class="fas fa-exclamation-triangle mr-1"></i> ${error.message} (Alternatif: Gunakan tombol "Cetak Langsung")`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-file-pdf mr-2 text-base"></i> Unduh PDF Resmi';
+            }
+        }
+
+        // ==========================================================
+        // MODUL PRESENSI
+        // ==========================================================
         function initAbsensiModule() {
             const filterBulan = document.getElementById('filterBulanAbsensi');
             filterBulan.innerHTML = '<option value="ALL">Semua Bulan (Kumulatif)</option>';
@@ -781,6 +1107,9 @@
             });
         }
 
+        // ==========================================================
+        // MODUL TABUNGAN, NILAI, TAHFIZH & DISIPLIN
+        // ==========================================================
         function renderTabunganData() {
             const tbody = document.getElementById('tabungan-tbody'); tbody.innerHTML = ''; 
             const saldoAkhir = dataTabunganSiswa ? dataTabunganSiswa.tabungan : 0;
@@ -939,11 +1268,16 @@
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.getElementById(tabId)?.classList.remove('hidden');
-            ['btn-tab-nilai', 'btn-tab-tahfizh', 'btn-tab-disiplin', 'btn-tab-tabungan', 'btn-tab-absensi'].forEach(id => {
+            ['btn-tab-nilai', 'btn-tab-tahfizh', 'btn-tab-disiplin', 'btn-tab-tabungan', 'btn-tab-absensi', 'btn-tab-bukti'].forEach(id => {
                 const btn = document.getElementById(id);
                 if (btn) { btn.classList.remove('tab-active'); btn.classList.add('tab-inactive'); }
             });
             document.getElementById('btn-' + tabId)?.classList.replace('tab-inactive', 'tab-active');
+
+            // Jika membuka tab bukti lunas dan belum sempat terload, muat sekarang
+            if (tabId === 'tab-bukti' && !isBuktiLunasLoaded) {
+                loadBuktiLunasData();
+            }
         }
 
         // ==========================================
@@ -974,7 +1308,6 @@
             const btn = document.getElementById('btnSavePassword');
             const msgBox = document.getElementById('modalMsg');
 
-            // Reset box message
             msgBox.classList.remove('hidden', 'bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700');
 
             if(newPass.length < 6) {
@@ -988,7 +1321,6 @@
             btn.disabled = true;
 
             try {
-                // Update kolom "Password" di Supabase
                 const { error } = await supabaseClient
                     .from('santri')
                     .update({ Password: newPass })
@@ -996,14 +1328,12 @@
 
                 if (error) throw error;
 
-                // Update info password di variabel memori lokal agar popup tidak muncul lagi
                 profilSantri.Password = newPass; 
                 
                 msgBox.innerText = "Password berhasil diperbarui!";
                 msgBox.classList.add('bg-green-100', 'text-green-700');
                 msgBox.classList.remove('hidden');
                 
-                // Tutup otomatis setelah berhasil
                 setTimeout(() => {
                     closePasswordModal();
                 }, 1500);
