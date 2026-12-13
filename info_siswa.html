@@ -565,10 +565,13 @@
 
                 <!-- State 2: Belum Lunas / Data Tidak Ditemukan -->
                 <div id="bukti-not-found" class="hidden bg-white rounded-2xl shadow-sm border border-amber-200 p-6 sm:p-8 text-center no-print">
-                    <div class="w-16 h-16 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl border border-amber-100">
+                    <div id="bukti-not-found-icon" class="w-16 h-16 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl border border-amber-100">
                         <i class="fas fa-file-circle-exclamation"></i>
                     </div>
-                    <h3 class="font-bold text-gray-900 text-base sm:text-lg font-serif">Bukti Pelunasan Belum Tersedia</h3>
+                    <span id="bukti-status-badge" class="hidden inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold uppercase tracking-wider mb-2">
+                        Belum Lunas
+                    </span>
+                    <h3 id="bukti-not-found-title" class="font-bold text-gray-900 text-base sm:text-lg font-serif">Bukti Pelunasan Belum Tersedia</h3>
                     <p id="bukti-not-found-msg" class="text-xs sm:text-sm text-gray-600 mt-2 max-w-md mx-auto leading-relaxed">
                         Data pelunasan administrasi untuk NIS putri Anda belum tercatat di sistem atau masih dalam proses verifikasi bagian keuangan.
                     </p>
@@ -953,7 +956,10 @@
 
             const loadingEl = document.getElementById('bukti-loading');
             const notFoundEl = document.getElementById('bukti-not-found');
+            const notFoundTitleEl = document.getElementById('bukti-not-found-title');
             const notFoundMsgEl = document.getElementById('bukti-not-found-msg');
+            const notFoundIconEl = document.getElementById('bukti-not-found-icon');
+            const statusBadgeEl = document.getElementById('bukti-status-badge');
             const readyEl = document.getElementById('bukti-ready');
             const pdfStatusEl = document.getElementById('bukti-pdf-status');
 
@@ -970,7 +976,10 @@
 
                 const result = await response.json();
 
-                if (result.status === 'success' && result.data) {
+                // Pastikan status 'success' dan kolom keterangan (jika dikirim) bernilai 'lunas'
+                const isLunas = result.status === 'success' && result.data && (!result.data.keterangan || result.data.keterangan.toLowerCase() === 'lunas');
+
+                if (isLunas) {
                     dataBuktiLunas = result.data;
                     isBuktiLunasLoaded = true;
 
@@ -991,7 +1000,24 @@
                 } else {
                     dataBuktiLunas = null;
                     isBuktiLunasLoaded = true;
-                    notFoundMsgEl.innerText = result.message || 'Data pelunasan administrasi untuk NIS putri Anda belum tercatat di sistem atau masih dalam proses verifikasi bagian keuangan.';
+
+                    if (result.status === 'unpaid') {
+                        const statusKet = (result.data && result.data.keterangan) ? result.data.keterangan : 'Belum Lunas';
+                        notFoundTitleEl.innerText = 'Administrasi Belum Lunas';
+                        statusBadgeEl.innerText = statusKet;
+                        statusBadgeEl.classList.remove('hidden');
+                        notFoundIconEl.className = 'w-16 h-16 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl border border-rose-100';
+                        notFoundIconEl.innerHTML = '<i class="fas fa-clock"></i>';
+                        notFoundEl.className = 'bg-white rounded-2xl shadow-sm border border-rose-200 p-6 sm:p-8 text-center no-print';
+                        notFoundMsgEl.innerText = result.message || 'Status administrasi putri Anda masih Belum Lunas. Bukti pelunasan akan otomatis tersedia setelah pelunasan diverifikasi oleh bagian keuangan.';
+                    } else {
+                        notFoundTitleEl.innerText = 'Bukti Pelunasan Belum Tersedia';
+                        statusBadgeEl.classList.add('hidden');
+                        notFoundIconEl.className = 'w-16 h-16 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl border border-amber-100';
+                        notFoundIconEl.innerHTML = '<i class="fas fa-file-circle-exclamation"></i>';
+                        notFoundEl.className = 'bg-white rounded-2xl shadow-sm border border-amber-200 p-6 sm:p-8 text-center no-print';
+                        notFoundMsgEl.innerText = result.message || 'Data pelunasan administrasi untuk NIS putri Anda belum tercatat di sistem atau masih dalam proses verifikasi bagian keuangan.';
+                    }
 
                     loadingEl.classList.add('hidden');
                     loadingEl.classList.remove('flex');
@@ -999,6 +1025,8 @@
                 }
             } catch (error) {
                 console.error('Error memuat bukti lunas:', error);
+                notFoundTitleEl.innerText = 'Gagal Memeriksa Status';
+                statusBadgeEl.classList.add('hidden');
                 notFoundMsgEl.innerText = 'Gagal memeriksa data pelunasan. Silakan periksa koneksi internet Anda lalu klik "Cek Ulang Status".';
                 loadingEl.classList.add('hidden');
                 loadingEl.classList.remove('flex');
